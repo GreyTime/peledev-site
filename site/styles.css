@@ -411,19 +411,19 @@ main {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .accent-line,
-  .hero-title {
-    animation: rise 500ms ease-out both;
-  }
+/* Default: Animation laeuft ueberall (auch ohne prefers-reduced-motion-Support).
+   Nur bei explizitem reduce-Wunsch aus. */
+.accent-line,
+.hero-title {
+  animation: rise 500ms ease-out both;
+}
 
-  .accent-line {
-    animation-delay: 0ms;
-  }
+.accent-line {
+  animation-delay: 0ms;
+}
 
-  .hero-title {
-    animation-delay: 60ms;
-  }
+.hero-title {
+  animation-delay: 60ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
