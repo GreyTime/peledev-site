@@ -1,5 +1,5 @@
 /* peledev.de — Werkhalle Raster.
-   Frachtetikett-Aesthetik: sichtbare Regeln, Stanzraster via CSS,
+   Sachliches Raster: sichtbare Regeln, Linienraster via CSS,
    Majuskel-Mikrolabels, Signalblau. Light-first, mobil eine Spalte,
    ab Desktop 12 Spalten. */
 
@@ -107,7 +107,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Stanzraster: nur CSS, liegt ueber dem Papier, faengt nichts ab */
+/* Raster: nur CSS, liegt ueber dem Papier, faengt nichts ab */
 body::before {
   content: "";
   position: fixed;
@@ -363,7 +363,7 @@ main {
   color: var(--accent);
 }
 
-.hero-manifest {
+.hero-text {
   margin: 0;
   padding: 0.7rem 0.9rem;
   border-top: 1px solid var(--rule);
@@ -371,15 +371,15 @@ main {
   font-size: 0.95rem;
 }
 
-.hero-manifest a {
+.hero-text a {
   color: var(--ink);
 }
 
-.hero-manifest a:hover {
+.hero-text a:hover {
   color: var(--accent);
 }
 
-/* Zweite Reihe: Fracht + Manifest */
+/* Zweite Reihe: zwei Bloecke */
 
 .raster {
   display: grid;
@@ -387,30 +387,19 @@ main {
   gap: 1rem;
 }
 
-.freight {
+.betrieb {
   border: 2px solid var(--ink);
   background: var(--card);
 }
 
-.freight-kicker {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.3rem 1rem;
-  margin: 0;
-  padding: 0.55rem 0.9rem;
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.freight-main {
+.betrieb-main {
   display: flex;
   gap: 1rem;
   align-items: flex-start;
   padding: 1rem 0.9rem;
 }
 
-.freight-logo {
+.betrieb-logo {
   width: 76px;
   height: 76px;
   flex: none;
@@ -419,20 +408,20 @@ main {
   background: var(--paper);
 }
 
-.freight-firm {
+.betrieb-firm {
   margin: 0;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.freight-text {
+.betrieb-text {
   margin: 0.3rem 0 0;
   font-weight: 500;
   line-height: 1.4;
 }
 
-.freight-meta {
+.betrieb-meta {
   margin: 0.45rem 0 0;
   color: var(--muted);
   font-size: 0.72rem;
@@ -441,56 +430,23 @@ main {
   text-transform: uppercase;
 }
 
-.freight-route {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.3rem 1rem;
-  margin: 0;
-  padding: 0.6rem 0.9rem;
-  border-top: 1px dashed var(--muted);
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.freight-code {
-  height: 2.25rem;
-  border-top: 1px solid var(--rule);
-  background: repeating-linear-gradient(90deg,
-    var(--ink) 0 2px, transparent 2px 5px,
-    var(--ink) 5px 6px, transparent 6px 11px,
-    var(--ink) 11px 14px, transparent 14px 17px);
-}
-
-.manifest {
+.profile {
   align-self: start;
   border: 1px solid var(--rule);
   background: var(--card);
 }
 
-.manifest-kicker {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.3rem 1rem;
-  padding: 0.6rem 0.9rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.manifest-list {
+.profile-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.manifest-list li + li {
+.profile-list li + li {
   border-top: 1px solid var(--rule);
 }
 
-.manifest-list a {
+.profile-list a {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -503,19 +459,7 @@ main {
   text-decoration: none;
 }
 
-.manifest-id {
-  margin-left: auto;
-  color: var(--muted);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-
-.manifest-list a:hover {
-  color: var(--accent);
-}
-
-.manifest-list a:hover .manifest-id {
+.profile-list a:hover {
   color: var(--accent);
 }
 
@@ -662,9 +606,9 @@ main {
 
 .hero-kicker,
 .hero-title,
-.hero-manifest,
-.freight,
-.manifest,
+.hero-text,
+.betrieb,
+.profile,
 .accent-line,
 .hero-sub,
 .legal {
@@ -675,17 +619,17 @@ main {
   animation-delay: 60ms;
 }
 
-.hero-manifest,
+.hero-text,
 .hero-sub {
   animation-delay: 120ms;
 }
 
-.freight,
+.betrieb,
 .legal {
   animation-delay: 180ms;
 }
 
-.manifest {
+.profile {
   animation-delay: 240ms;
 }
 
@@ -721,11 +665,11 @@ main {
     grid-template-columns: repeat(12, 1fr);
   }
 
-  .freight {
+  .betrieb {
     grid-column: 1 / 8;
   }
 
-  .manifest {
+  .profile {
     grid-column: 8 / 13;
   }
 }
@@ -736,7 +680,7 @@ main {
   align-items: baseline;
 }
 
-.freight-info {
+.betrieb-info {
   min-width: 0;
 }
 
