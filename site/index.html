@@ -26,10 +26,18 @@
   <meta name="twitter:image" content="https://peledev.de/og.png">
   <link rel="preload" href="fonts/Newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/PublicSans-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=animfix01">
+  <link rel="stylesheet" href="styles.css?v=f62161f8nimfix01">
   <script src="theme.js?v=3aa9b80b"></script>
 </head>
 <body>
+  <div class="statusbar" role="note" aria-label="Status">
+    <div class="statusbar-inner">
+      <span class="status-item"><span class="status-key">Status</span> Ausbildung aktiv</span>
+      <span class="status-item"><span class="status-key">Betrieb</span> dmTECH</span>
+      <span class="status-item status-right"><span class="status-key">Abschluss</span> 2027</span>
+    </div>
+  </div>
+
   <header class="site-header">
     <a class="wordmark" href="index.html">Pele</a>
     <span class="header-right">
@@ -63,20 +71,48 @@
   </header>
 
   <main>
-    <div class="hero">
-      <div class="accent-line" aria-hidden="true"></div>
-      <h1 class="hero-title">Hi, ich bin Pele.</h1>
-    </div>
-
-    <section class="current" aria-label="Aktuell">
-      <img class="current-logo" src="img/dmtech.jpg" width="38" height="38"
-           alt="dmTECH" loading="lazy" decoding="async">
-      <p class="current-text">
-        <span class="current-label">Ausbildung</span>
-        Fachinformatiker für Anwendungsentwicklung bei dmTECH
-        <span class="current-meta">Abschluss 2027</span>
-      </p>
+    <section class="hero" aria-labelledby="beruf">
+      <p class="micro hero-kicker"><span>01 / Beruf</span><span>DE — Abschluss 2027</span></p>
+      <h1 id="beruf" class="hero-title">
+        <span class="hero-line">Fach&shy;informatiker</span>
+        <span class="hero-line">Anwendungs&shy;entwicklung</span>
+        <span class="hero-line hero-name">Pele</span>
+      </h1>
+      <p class="hero-manifest">Ausbildung bei dmTECH.</p>
     </section>
+
+    <div class="raster">
+      <section class="freight" aria-label="Aktuell">
+        <p class="micro freight-kicker"><span>Fracht 001</span><span>Ausbildung</span></p>
+        <div class="freight-main">
+          <img class="freight-logo" src="img/dmtech.jpg" width="76" height="76"
+               alt="dmTECH" loading="lazy" decoding="async">
+          <div class="freight-info">
+            <p class="freight-firm">dmTECH</p>
+            <p class="freight-text">Fachinformatiker für Anwendungs&shy;entwicklung</p>
+            <p class="freight-meta">Abschluss 2027</p>
+          </div>
+        </div>
+        <p class="freight-route"><span>Absender: dmTECH</span><span>Empfänger: Pele</span></p>
+        <div class="freight-code" aria-hidden="true"></div>
+      </section>
+
+      <section class="manifest" aria-label="Profile">
+        <p class="micro manifest-kicker"><span>02 / Manifest</span><span>Profile</span></p>
+        <ul class="manifest-list">
+          <li>
+            <a href="https://github.com/GreyTime">
+              <span>GitHub</span><span class="manifest-id">GreyTime</span><span aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://codeberg.org/pele">
+              <span>Codeberg</span><span class="manifest-id">pele</span><span aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">

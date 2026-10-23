@@ -1,4 +1,7 @@
-/* peledev.de — Wortmarke, ein Satz, ein Link. Die Typografie ist das Design. */
+/* peledev.de — Werkhalle Raster.
+   Frachtetikett-Aesthetik: sichtbare Regeln, Stanzraster via CSS,
+   Majuskel-Mikrolabels, Signalblau. Light-first, mobil eine Spalte,
+   ab Desktop 12 Spalten. */
 
 @font-face {
   font-family: "Newsreader";
@@ -28,24 +31,29 @@
   color-scheme: light dark;
 
   --paper: #EDEEEA;
+  --card: #F4F5F1;
   --ink: #14171A;
   --muted: #5C6469;
   --rule: #C9CCC6;
   --accent: #2A35C9;
+  --on-accent: #FFFFFF;
 
-  --gutter: clamp(1.25rem, 6vw, 6rem);
+  --gutter: clamp(1rem, 5vw, 4rem);
   --column: 88rem;
-  --display: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --display: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #101314;
+    --card: #161A1C;
     --ink: #EDEEEA;
     --muted: #9AA1A6;
     --rule: #2B3134;
     --accent: #9AA4FF;
+    --on-accent: #101314;
   }
 }
 
@@ -53,19 +61,23 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #101314;
+  --card: #161A1C;
   --ink: #EDEEEA;
   --muted: #9AA1A6;
   --rule: #2B3134;
   --accent: #9AA4FF;
+  --on-accent: #101314;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
   --paper: #EDEEEA;
+  --card: #F4F5F1;
   --ink: #14171A;
   --muted: #5C6469;
   --rule: #C9CCC6;
   --accent: #2A35C9;
+  --on-accent: #FFFFFF;
 }
 
 *,
@@ -95,9 +107,22 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Stanzraster: nur CSS, liegt ueber dem Papier, faengt nichts ab */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px);
+  background-size: clamp(1.75rem, 4vw, 3.5rem) clamp(1.75rem, 4vw, 3.5rem);
+}
+
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 a {
@@ -118,6 +143,7 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+.statusbar-inner,
 .site-header,
 main,
 .site-footer {
@@ -126,67 +152,68 @@ main,
   margin-inline: auto;
 }
 
-/* Header */
+/* Statusleiste: volle Breite, Signalblau */
+
+.statusbar {
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.statusbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  padding-block: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.status-key {
+  margin-right: 0.5em;
+  opacity: 0.7;
+}
+
+.status-right {
+  margin-left: auto;
+}
+
+/* Kopfzeile */
 
 .site-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding-block: clamp(1.5rem, 3vw, 2rem) clamp(0.85rem, 1.6vw, 1.1rem);
-  border-bottom: 1px solid var(--rule);
-  font-size: 0.9375rem;
-  font-weight: 500;
+  gap: 0.6rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 2px solid var(--ink);
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   color: var(--ink);
-  letter-spacing: 0.01em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-decoration: none;
+}
+
+.wordmark::before {
+  content: "";
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  background: var(--accent);
 }
 
 .wordmark:hover {
   color: var(--accent);
-}
-
-/* Hero */
-
-main {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
-
-.hero {
-  margin-block: auto;
-  padding-block: clamp(2.5rem, 8vh, 5rem);
-}
-
-.accent-line {
-  width: 56px;
-  height: 4px;
-  margin-bottom: 1.75rem;
-  background: var(--accent);
-}
-
-main {
-  container-type: inline-size;
-}
-
-.hero-title {
-  max-width: 100%;
-  margin: 0;
-  color: var(--ink);
-  font-family: var(--display);
-  /* Fallback ohne Container-Queries */
-  font-size: clamp(1.55rem, 8.3vw, 8rem);
-  /* skaliert mit der Spaltenbreite: Wort bleibt immer in einer Zeile */
-  font-size: clamp(1.55rem, 8.6cqw, 9rem);
-  font-weight: 600;
-  font-optical-sizing: auto;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
 }
 
 .header-right {
@@ -199,7 +226,6 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  /* Der Unterstrich sitzt am Label, nicht unter dem Icon. */
   text-decoration: none;
 }
 
@@ -213,6 +239,10 @@ main {
 
 .header-link-label,
 .theme-toggle-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
@@ -235,7 +265,6 @@ main {
   background: none;
   color: var(--ink);
   font: inherit;
-  font-size: 0.9375rem;
   cursor: pointer;
 }
 
@@ -269,63 +298,242 @@ main {
   display: none;
 }
 
-/* Aktuell */
+/* Mikrolabels */
 
-.current {
+.micro {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Raster: mobil eine Spalte */
+
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+  padding-block: 1rem 2rem;
+}
+
+/* Hero: Beruf als Titel, drei Zeilen */
+
+.hero {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ink);
+  background: var(--card);
+}
+
+.hero-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero-title {
+  margin: 0;
+  padding: clamp(0.9rem, 3vw, 1.75rem);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 12.5vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 0.94;
+  text-transform: uppercase;
+  text-wrap: balance;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.hero-line {
+  display: block;
+}
+
+.hero-line + .hero-line {
+  border-top: 1px solid var(--rule);
+}
+
+.hero-name {
+  color: var(--accent);
+}
+
+.hero-manifest {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.hero-manifest a {
+  color: var(--ink);
+}
+
+.hero-manifest a:hover {
+  color: var(--accent);
+}
+
+/* Zweite Reihe: Fracht + Manifest */
+
+.raster {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.freight {
+  border: 2px solid var(--ink);
+  background: var(--card);
+}
+
+.freight-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  margin: 0;
+  padding: 0.55rem 0.9rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.freight-main {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem 0.9rem;
+}
+
+.freight-logo {
+  width: 76px;
+  height: 76px;
+  flex: none;
+  border: 1px solid var(--rule);
+  object-fit: cover;
+  background: var(--paper);
+}
+
+.freight-firm {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.freight-text {
+  margin: 0.3rem 0 0;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.freight-meta {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.freight-route {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-top: 1px dashed var(--muted);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.freight-code {
+  height: 2.25rem;
+  border-top: 1px solid var(--rule);
+  background: repeating-linear-gradient(90deg,
+    var(--ink) 0 2px, transparent 2px 5px,
+    var(--ink) 5px 6px, transparent 6px 11px,
+    var(--ink) 11px 14px, transparent 14px 17px);
+}
+
+.manifest {
+  align-self: start;
+  border: 1px solid var(--rule);
+  background: var(--card);
+}
+
+.manifest-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.manifest-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.manifest-list li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.manifest-list a {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  padding-block: clamp(1.15rem, 2.4vw, 1.5rem);
-  border-top: 1px solid var(--rule);
-}
-
-.current-logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  flex: none;
-  align-self: flex-start;
-  margin-top: 1px;
-}
-
-.current-text {
-  margin: 0;
+  gap: 1rem;
+  padding: 0.8rem 0.9rem;
   color: var(--ink);
-  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
-  font-weight: 500;
-  line-height: 1.35;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
 }
 
-.current-label {
+.manifest-id {
+  margin-left: auto;
   color: var(--muted);
   font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
-.current-label::after {
-  content: "·";
-  margin-inline: 0.45em;
+.manifest-list a:hover {
+  color: var(--accent);
 }
 
-.current-meta {
-  display: block;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 400;
+.manifest-list a:hover .manifest-id {
+  color: var(--accent);
 }
 
-/* Footer */
+/* Fusszeile */
 
 .site-footer {
-  padding-block: clamp(1.35rem, 3vw, 2rem);
-  border-top: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 500;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
+  padding-block: 1.1rem 1.6rem;
+  border-top: 2px solid var(--ink);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .footer-domain {
@@ -336,35 +544,41 @@ main {
   color: var(--ink);
 }
 
-.site-footer a:hover,
-.site-footer a:focus-visible {
+.site-footer a:hover {
   color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
-/* Datenschutz */
+/* Datenschutz: unveraenderter Text, Raster-Anmutung */
 
 .legal {
-  padding-block: clamp(2.5rem, 7vw, 4.5rem) 0;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ink);
+  background: var(--card);
 }
 
 .legal-title {
   margin: 0;
+  padding: clamp(0.9rem, 3vw, 1.5rem);
+  border-bottom: 1px solid var(--rule);
   color: var(--ink);
   font-family: var(--display);
-  font-size: clamp(2.25rem, 6vw, 3.25rem);
-  font-weight: 500;
-  font-optical-sizing: auto;
-  letter-spacing: -0.025em;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1;
+  text-transform: uppercase;
 }
 
 .prose {
-  max-width: 62ch;
-  margin-top: clamp(2rem, 5vw, 3rem);
-  font-size: clamp(1rem, 1.2vw, 1.0625rem);
+  max-width: 70ch;
+  padding: clamp(1.25rem, 4vw, 2.5rem) clamp(0.9rem, 3vw, 1.75rem);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
 }
 
 .prose p {
+  margin: 0;
   color: var(--muted);
   line-height: 1.65;
   text-wrap: pretty;
@@ -375,17 +589,25 @@ main {
 }
 
 .prose h2 {
-  margin: clamp(2rem, 4vw, 2.75rem) 0 0.5rem;
+  margin: 0 0 0.6rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
   color: var(--ink);
   font-family: var(--display);
-  font-size: clamp(1.2rem, 2vw, 1.4rem);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
-.prose h2:first-child {
-  margin-top: 0;
+.prose > h2:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.prose p + h2 {
+  margin-top: 2rem;
 }
 
 .prose a {
@@ -393,12 +615,39 @@ main {
   text-decoration-color: currentColor;
 }
 
-.prose a:hover,
-.prose a:focus-visible {
+.prose a:hover {
   color: var(--accent);
 }
 
-/* Bewegung: ein gestaffelter Auftritt, sonst nichts */
+.prose code {
+  font-size: 0.9em;
+}
+
+/* 404: altes Geruest, gleiche Halle */
+
+.accent-line {
+  width: 4.5rem;
+  height: 0.375rem;
+  margin: clamp(0.9rem, 3vw, 1.75rem) clamp(0.9rem, 3vw, 1.75rem) 0;
+  background: var(--accent);
+}
+
+.hero-sub {
+  margin: 0;
+  padding: 0.75rem clamp(0.9rem, 3vw, 1.75rem) clamp(0.9rem, 3vw, 1.75rem);
+  color: var(--muted);
+  font-size: clamp(1rem, 2.2vw, 1.125rem);
+}
+
+.hero-sub a {
+  color: var(--ink);
+}
+
+.hero-sub a:hover {
+  color: var(--accent);
+}
+
+/* Bewegung: gestaffelter Auftritt, sonst nichts */
 
 @keyframes rise {
   from {
@@ -411,31 +660,37 @@ main {
   }
 }
 
-/* Default: Animation laeuft ueberall (auch ohne prefers-reduced-motion-Support).
-   Nur bei explizitem reduce-Wunsch aus. */
+.hero-kicker,
+.hero-title,
+.hero-manifest,
+.freight,
+.manifest,
 .accent-line,
-.hero-title {
+.hero-sub,
+.legal {
   animation: rise 500ms ease-out both;
-}
-
-.accent-line {
-  animation-delay: 0ms;
 }
 
 .hero-title {
   animation-delay: 60ms;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .accent-line,
-  .hero-title {
-    animation: none;
-  }
+.hero-manifest,
+.hero-sub {
+  animation-delay: 120ms;
 }
 
-/* Schmale Viewports */
+.freight,
+.legal {
+  animation-delay: 180ms;
+}
 
-/* Social-Links zeigen nur das Icon; das Label bleibt fuer Screenreader im DOM. */
+.manifest {
+  animation-delay: 240ms;
+}
+
+/* Schmale Viewports: Social-Links zeigen nur das Icon */
+
 @media (max-width: 30rem) {
   .header-link-label {
     position: absolute;
@@ -450,52 +705,46 @@ main {
   }
 }
 
-/* Polish: Akzentlinie waechst, Headline schiebt minimal */
-.accent-line,
-.hero-title {
-  transition: width 260ms ease-out, margin-left 260ms ease-out;
-}
+/* Desktop: 12-spaltiges Raster */
 
-.hero:hover .accent-line,
-.hero:focus-within .accent-line {
-  width: 96px;
-}
+@media (min-width: 62rem) {
+  main {
+    gap: 1.25rem;
+    padding-block: 1.25rem 2.5rem;
+  }
 
-.hero:hover .hero-title,
-.hero:focus-within .hero-title {
-  margin-left: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .accent-line,
   .hero-title {
-    transition: none;
+    font-size: clamp(3.5rem, 7.2vw, 6.5rem);
+  }
+
+  .raster {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .freight {
+    grid-column: 1 / 8;
+  }
+
+  .manifest {
+    grid-column: 8 / 13;
   }
 }
 
-/* 404 */
-.hero-sub {
-  max-width: 42ch;
-  margin: 1.5rem 0 0;
-  color: var(--muted);
-  font-size: clamp(1rem, 2.2vw, 1.125rem);
+/* Wrapper ohne Eigenstil: Flex-Item bzw. Umbruch sichern */
+.status-item {
+  display: inline-flex;
+  align-items: baseline;
 }
 
-.hero-sub a {
-  color: var(--ink);
+.freight-info {
+  min-width: 0;
 }
 
-.hero-sub a:hover,
-.hero-sub a:focus-visible {
-  color: var(--accent);
-}
-
-/* Mobil: Berufsbezeichnung in einer Zeile, kein Trennstrich */
-@media (max-width: 620px) {
-  .hero-title {
-    /* gross schlaegt einzeilig: 11.3vw, Umbruch am weichen Trennzeichen */
-    font-size: clamp(2.2rem, 11.3vw, 3.2rem);
-    letter-spacing: -0.042em;
-    line-height: 0.9;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
