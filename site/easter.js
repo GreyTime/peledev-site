@@ -3,6 +3,8 @@
    Die Daten liegen in codeberg.js und werden erst beim Oeffnen geladen. */
 (function () {
   "use strict";
+  var STORAGE_ID = "peledev_here_id";
+  var STORAGE_PRESSED = "peledev_here_pressed";
 
   var self = document.currentScript;
   var DATA_URL = (self && self.getAttribute("data-cb")) || "codeberg.js";
@@ -47,6 +49,22 @@
       year: "numeric",
       timeZone: "UTC"
     });
+  }
+
+  function hereUuid() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID();
+    }
+    return "id-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  }
+  function hereGetId() {
+    var id = null;
+    try { id = localStorage.getItem(STORAGE_ID); } catch (e) { id = null; }
+    if (!id) {
+      id = hereUuid();
+      try { localStorage.setItem(STORAGE_ID, id); } catch (e) {}
+    }
+    return id;
   }
 
   function build() {
@@ -110,9 +128,41 @@
     body.appendChild(legend);
 
     var foot = el("div", "egg-foot");
+
+    var hereWrap = el("div", "egg-here");
+    var hereBtn = el("button", "egg-here-btn", "I was here");
+    hereBtn.type = "button";
+    var hereCount = el("span", "egg-here-count", "\u2014");
+    hereWrap.appendChild(hereBtn);
+    hereWrap.appendChild(hereCount);
+    try {
+      if (localStorage.getItem(STORAGE_PRESSED) === "1") {
+        hereBtn.disabled = true;
+        hereBtn.textContent = "Danke";
+      }
+    } catch (e) {}
+    hereBtn.addEventListener("click", function () {
+      if (hereBtn.disabled) return;
+      hereBtn.disabled = true;
+      fetch("/api/press", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: hereGetId() })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (typeof d.count === "number") {
+          hereCount.textContent = new Intl.NumberFormat("de-DE").format(d.count);
+        }
+        hereBtn.textContent = "Danke";
+        try { localStorage.setItem(STORAGE_PRESSED, "1"); } catch (e) {}
+      }).catch(function () {
+        hereBtn.disabled = false;
+      });
+    });
+
     var link = el("a", null, "codeberg.org/pele");
     link.href = "https://codeberg.org/pele";
     link.rel = "noopener";
+    foot.appendChild(hereWrap);
     foot.appendChild(link);
     foot.appendChild(el("span", "egg-foot-note", "peledev.de"));
 
@@ -142,7 +192,9 @@
       months: months,
       days: days,
       range: range,
-      total: total
+      total: total,
+      hereBtn: hereBtn,
+      hereCount: hereCount
     };
   }
 
@@ -269,6 +321,11 @@
     out.wrap.setAttribute("aria-hidden", "false");
     document.documentElement.classList.add("egg-open");
     out.close.focus({ preventScroll: true });
+    fetch("/api/count").then(function (r) { return r.json(); }).then(function (d) {
+      if (out && typeof d.count === "number") {
+        out.hereCount.textContent = new Intl.NumberFormat("de-DE").format(d.count);
+      }
+    }).catch(function () {});
     load();
   }
 

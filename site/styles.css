@@ -1063,3 +1063,43 @@ html.egg-open body {
   font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
+
+/* "I was here" counter (easter egg) */
+
+.egg-here {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.egg-here-btn {
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid #9aa4ff;
+  background: transparent;
+  color: #edeeea;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.egg-here-btn:hover {
+  background: #9aa4ff;
+  color: #101314;
+}
+
+.egg-here-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  background: transparent;
+  color: #9aa1a6;
+  border-color: #3a4145;
+}
+
+.egg-here-count {
+  font-variant-numeric: tabular-nums;
+  color: #9aa1a6;
+}
