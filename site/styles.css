@@ -1103,3 +1103,19 @@ html.egg-open body {
   font-variant-numeric: tabular-nums;
   color: #9aa1a6;
 }
+
+
+/* Hidden easter-egg teaser (footer) */
+.footer-egg {
+  opacity: 0.06;
+  font-size: 0.6rem;
+  color: var(--muted);
+  user-select: none;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.footer-domain:hover ~ .footer-egg,
+.footer-egg:hover {
+  opacity: 0.25;
+}
