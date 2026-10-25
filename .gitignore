@@ -1,3 +1,4 @@
 _notes/
 .env
 *.bak-*
+__pycache__/

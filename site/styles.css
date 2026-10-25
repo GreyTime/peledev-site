@@ -733,3 +733,294 @@ main {
     transition: none !important;
   }
 }
+
+/* Easter Egg: die Nachtseite. Festes dunkles Farbschema, unabhaengig
+   vom Umschalter, damit sie sich immer gleich anfuehlt. */
+
+html.egg-open,
+html.egg-open body {
+  overflow: hidden;
+}
+
+.egg {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+}
+
+.egg[hidden] {
+  display: none;
+}
+
+.egg-scrim {
+  position: absolute;
+  inset: 0;
+  background: #040506;
+}
+
+.egg-panel {
+  position: relative;
+  width: 100%;
+  max-width: 44rem;
+  max-height: calc(100svh - 2rem);
+  overflow: auto;
+  border: 1px solid #3a4145;
+  border-top: 3px solid #9aa4ff;
+  background: #101314;
+  color: #edeeea;
+  box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.55);
+  animation: egg-rise 260ms ease-out both;
+}
+
+@keyframes egg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.egg-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid #2b3134;
+}
+
+.egg-kicker {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  margin: 0;
+  color: #9aa1a6;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.egg-kicker-right {
+  color: #9aa4ff;
+}
+
+.egg-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.4rem -0.4rem -0.4rem 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #edeeea;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.egg-close:hover,
+.egg-close:focus-visible {
+  color: #9aa4ff;
+}
+
+.egg-close:focus-visible {
+  outline: 2px solid #9aa4ff;
+  outline-offset: 2px;
+}
+
+.egg-body {
+  padding: 1rem 0.9rem 1.1rem;
+  --egg-gap: clamp(2px, 0.5vw, 4px);
+}
+
+.egg-total {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 300;
+}
+
+.egg-total-num {
+  font-size: clamp(2.4rem, 11vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.egg-total-unit {
+  color: #9aa1a6;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.egg-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.5rem;
+  margin: 0.45rem 0 1rem;
+  color: #9aa1a6;
+  font-size: 0.85rem;
+}
+
+.egg-days {
+  color: #edeeea;
+}
+
+.egg-range::before {
+  content: "\00b7  ";
+  color: #6c757a;
+}
+
+.egg-range:empty::before {
+  content: "";
+}
+
+.egg-months {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--egg-gap);
+  margin-bottom: 0.3rem;
+}
+
+.egg-month {
+  color: #9aa1a6;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.egg-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  gap: var(--egg-gap);
+}
+
+.egg-cell {
+  aspect-ratio: 1;
+  border-radius: 1px;
+  background: rgba(237, 238, 234, 0.17);
+  animation: egg-cell 380ms ease-out both;
+}
+
+@keyframes egg-cell {
+  from {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.egg-cell[data-level="1"] {
+  background: color-mix(in srgb, #9aa4ff 30%, #15181a);
+}
+
+.egg-cell[data-level="2"] {
+  background: color-mix(in srgb, #9aa4ff 50%, #15181a);
+}
+
+.egg-cell[data-level="3"] {
+  background: color-mix(in srgb, #9aa4ff 72%, #15181a);
+}
+
+.egg-cell[data-level="4"] {
+  background: #9aa4ff;
+}
+
+.egg-cell[data-empty] {
+  background: transparent;
+  animation: none;
+}
+
+.egg-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+}
+
+.egg-legend .egg-cell {
+  width: 0.7rem;
+  height: 0.7rem;
+  aspect-ratio: auto;
+  animation: none;
+}
+
+.egg-legend-label {
+  color: #9aa1a6;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.egg-legend-label:first-child {
+  margin-right: 0.25rem;
+}
+
+.egg-legend-label:last-child {
+  margin-left: 0.25rem;
+}
+
+.egg-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.6rem 0.9rem;
+  border-top: 1px solid #2b3134;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.egg-foot a {
+  color: #edeeea;
+  text-decoration-color: color-mix(in srgb, #edeeea 55%, transparent);
+}
+
+.egg-foot a:hover {
+  color: #9aa4ff;
+  text-decoration-color: currentColor;
+}
+
+.egg-foot-note {
+  color: #9aa1a6;
+}
+
+@media (max-width: 30rem) {
+  .egg-total-unit {
+    font-size: 0.66rem;
+  }
+
+  .egg-month {
+    font-size: 0.62rem;
+  }
+
+  .egg-sub {
+    font-size: 0.8rem;
+  }
+}
