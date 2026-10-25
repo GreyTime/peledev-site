@@ -22,6 +22,28 @@ services:
       isolated:
         ipv4_address: 10.99.250.2
 
+  here-api:
+    build: ./backend
+    container_name: peledev-here-api
+    restart: unless-stopped
+    user: "1000:1000"
+    volumes:
+      - ./data:/data
+    environment:
+      - TZ=Europe/Berlin
+      - PORT=8080
+      - DB_PATH=/data/here.db
+    mem_limit: 64m
+    cpus: 0.1
+    networks:
+      isolated:
+        ipv4_address: 10.99.250.3
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health').read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
 networks:
   # Eigenes Bridge-Netz mit fester IP. Egress wird per iptables DOCKER-USER
   # geblockt (scripts/egress-lock.sh) — ein kompromittierter nginx kommt so

@@ -1024,3 +1024,42 @@ html.egg-open body {
     font-size: 0.8rem;
   }
 }
+
+/* "I was here" counter */
+
+.footer-here {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.here-btn {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.here-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.here-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  background: var(--card);
+  color: var(--muted);
+}
+
+.here-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
