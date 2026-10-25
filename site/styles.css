@@ -1074,29 +1074,39 @@ html.egg-open body {
 
 .egg-here-btn {
   font: inherit;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  border: 1px solid #9aa4ff;
-  background: transparent;
-  color: #edeeea;
-  padding: 0.25rem 0.6rem;
+  border: 2px solid #9aa4ff;
+  background: #9aa4ff;
+  color: #101314;
+  padding: 0.5rem 1.1rem;
   cursor: pointer;
   line-height: 1;
+  box-shadow: 0 0 0 0 rgba(154, 164, 255, 0.6);
+  animation: egg-here-pulse 2s ease-out infinite;
 }
 
 .egg-here-btn:hover {
-  background: #9aa4ff;
-  color: #101314;
+  background: #b3bcff;
+  border-color: #b3bcff;
 }
 
 .egg-here-btn:disabled {
-  opacity: 0.55;
+  opacity: 0.6;
   cursor: default;
-  background: transparent;
+  background: #3a4145;
   color: #9aa1a6;
   border-color: #3a4145;
+  animation: none;
+  box-shadow: none;
+}
+
+@keyframes egg-here-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(154, 164, 255, 0.55); }
+  70% { box-shadow: 0 0 0 0.9rem rgba(154, 164, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(154, 164, 255, 0); }
 }
 
 .egg-here-count {
