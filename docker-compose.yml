@@ -27,6 +27,9 @@ services:
     container_name: peledev-here-api
     restart: unless-stopped
     user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m
     volumes:
       - ./data:/data
     environment:
@@ -35,6 +38,11 @@ services:
       - DB_PATH=/data/here.db
     mem_limit: 64m
     cpus: 0.1
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 32
     networks:
       isolated:
         ipv4_address: 10.99.250.3
@@ -45,9 +53,6 @@ services:
       retries: 3
 
 networks:
-  # Eigenes Bridge-Netz mit fester IP. Egress wird per iptables DOCKER-USER
-  # geblockt (scripts/egress-lock.sh) — ein kompromittierter nginx kommt so
-  # weder ins LAN noch ins Internet. Inbound via published port bleibt.
   isolated:
     driver: bridge
     ipam:

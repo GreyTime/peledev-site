@@ -1,30 +1,39 @@
 #!/usr/bin/env bash
-# Egress-Lock für peledev-site: blockt ausgehende NEUE Verbindungen des Containers.
-# Inbound (published port 127.0.0.1:3016) bleibt unberührt, weil die Regel auf
-# die Quell-IP des Containers matcht.
+# Egress-Lock für peledev-site: blockt ausgehende NEUE Verbindungen der Container.
+# Inbound (published port 127.0.0.1:3016) bleibt unberührt.
 #
-# Ausnahme: das interne "here-api" Backend (10.99.250.3) darf erreicht werden,
-# damit nginx /api/* proxyen kann. Alles andere (LAN/Internet) bleibt blockiert.
+# Ausnahme: nginx (10.99.250.2) darf das interne Backend (10.99.250.3) erreichen,
+# damit /api/* proxied werden kann. Backend hat keinen Egress.
 #
-# Idempotent: Regel wird vorher entfernt und neu eingefügt.
+# Idempotent.
 set -euo pipefail
 
-IP="${1:-10.99.250.2}"
-BACKEND_IP="${2:-10.99.250.3}"
 CHAIN="DOCKER-USER"
+BACKEND_IP="10.99.250.3"
 
 iptables -n -L "$CHAIN" >/dev/null 2>&1 || { echo "chain $CHAIN fehlt (docker nicht gestartet?)"; exit 0; }
 
-# Remove any previous rules for this source.
-while iptables -C "$CHAIN" -s "$IP" -d "$BACKEND_IP" -m conntrack --ctstate NEW -j ACCEPT 2>/dev/null; do
+lock_ip() {
+  local IP="$1"
+  local allow_backend="${2:-0}"
+
+  # remove previous rules for this source
+  while iptables -C "$CHAIN" -s "$IP" -d "$BACKEND_IP" -m conntrack --ctstate NEW -j ACCEPT 2>/dev/null; do
     iptables -D "$CHAIN" -s "$IP" -d "$BACKEND_IP" -m conntrack --ctstate NEW -j ACCEPT
-done
-while iptables -C "$CHAIN" -s "$IP" -m conntrack --ctstate NEW -j DROP 2>/dev/null; do
+  done
+  while iptables -C "$CHAIN" -s "$IP" -m conntrack --ctstate NEW -j DROP 2>/dev/null; do
     iptables -D "$CHAIN" -s "$IP" -m conntrack --ctstate NEW -j DROP
-done
+  done
 
-# Allow backend first, then drop everything else.
-iptables -I "$CHAIN" 1 -s "$IP" -m conntrack --ctstate NEW -j DROP
-iptables -I "$CHAIN" 1 -s "$IP" -d "$BACKEND_IP" -m conntrack --ctstate NEW -j ACCEPT
+  if [ "$allow_backend" = "1" ]; then
+    iptables -I "$CHAIN" 1 -s "$IP" -m conntrack --ctstate NEW -j DROP
+    iptables -I "$CHAIN" 1 -s "$IP" -d "$BACKEND_IP" -m conntrack --ctstate NEW -j ACCEPT
+  else
+    iptables -I "$CHAIN" 1 -s "$IP" -m conntrack --ctstate NEW -j DROP
+  fi
+}
 
-iptables -S "$CHAIN" | grep -F -- "$IP" || true
+lock_ip "10.99.250.2" 1
+lock_ip "10.99.250.3" 0
+
+iptables -S "$CHAIN" | grep -E "10\.99\.250\.(2|3)" || true
