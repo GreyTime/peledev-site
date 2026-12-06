@@ -1,2 +1,2 @@
 /* Erzeugt von scripts/codeberg-heatmap.py - nicht von Hand bearbeiten. */
-window.PELEDEV_CB={"user":"pele","from":"2025-11-30","to":"2026-12-05","weeks":53,"total":10,"active_days":2,"updated":"2026-12-05","days":{"2026-10-24":1,"2026-10-25":9}};
+window.PELEDEV_CB={"user":"pele","from":"2025-12-07","to":"2026-12-06","weeks":53,"total":10,"active_days":2,"updated":"2026-12-06","days":{"2026-10-24":1,"2026-10-25":9}};
