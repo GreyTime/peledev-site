@@ -18,39 +18,12 @@ services:
     security_opt:
       - no-new-privileges:true
     pids_limit: 64
+    mem_limit: 48m
+    cpus: 0.5
     networks:
       isolated:
         ipv4_address: 10.99.250.2
 
-  here-api:
-    build: ./backend
-    container_name: peledev-here-api
-    restart: unless-stopped
-    user: "1000:1000"
-    read_only: true
-    tmpfs:
-      - /tmp:size=8m
-    volumes:
-      - ./data:/data
-    environment:
-      - TZ=Europe/Berlin
-      - PORT=8080
-      - DB_PATH=/data/here.db
-    mem_limit: 64m
-    cpus: 0.1
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
-    pids_limit: 32
-    networks:
-      isolated:
-        ipv4_address: 10.99.250.3
-    healthcheck:
-      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health').read()"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
 
 networks:
   isolated:

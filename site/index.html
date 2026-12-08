@@ -2,116 +2,92 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>peledev.de — Fachinformatiker Anwendungsentwicklung</title>
-  <meta name="description" content="peledev.de — Fachinformatiker Anwendungsentwicklung.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pele · Fachinformatiker für Anwendungsentwicklung</title>
+  <meta name="description" content="Pele, Auszubildender Fachinformatiker für Anwendungsentwicklung bei dmTECH.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="og-icon.png">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#EDEEEA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#101314" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#01020a">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="peledev.de">
-  <meta property="og:title" content="Pele — Fachinformatiker Anwendungsentwicklung">
-  <meta property="og:description" content="Fachinformatiker Anwendungsentwicklung.">
+  <meta property="og:title" content="Pele · Fachinformatiker für Anwendungsentwicklung">
+  <meta property="og:description" content="Auszubildender bei dmTECH, Abschluss 2027.">
   <meta property="og:url" content="https://peledev.de/">
   <meta property="og:image" content="https://peledev.de/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pele — Fachinformatiker Anwendungsentwicklung">
+  <meta property="og:image:alt" content="Pele · Fachinformatiker für Anwendungsentwicklung">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pele — Fachinformatiker Anwendungsentwicklung">
-  <meta name="twitter:description" content="Fachinformatiker Anwendungsentwicklung.">
   <meta name="twitter:image" content="https://peledev.de/og.png">
-  <link rel="preload" href="fonts/Newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/PublicSans-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=bc6a44f4">
-  <script src="theme.js?v=3aa9b80b"></script>
-  <script src="easter.js?v=90b2c8b3" defer data-cb="codeberg.js?v=d850fbd1"></script>
+  <link rel="preload" href="fonts/Sora-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=13044b29">
+  <script src="app.js?v=512619e9" data-boot data-memcard="memcard.js?v=c35f6f7c" data-cb="codeberg.js?v=d850fbd1"></script>
 </head>
 <body>
-  <div class="statusbar" role="note" aria-label="Status">
-    <div class="statusbar-inner">
-      <span class="status-item"><span class="status-key">Status</span> Ausbildung aktiv</span>
-      <span class="status-item"><span class="status-key">Betrieb</span> dmTECH</span>
-    </div>
-  </div>
+  <canvas class="scene" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <a class="wordmark" href="index.html">Pele</a>
-    <span class="header-right">
-      <button class="theme-toggle" type="button" data-theme-toggle data-target="dark">
-        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none"
-             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-        </svg>
-        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none"
-             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true" focusable="false">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
-        </svg>
-        <span class="theme-toggle-label">Dunkel</span>
-      </button>
-      <a class="header-link" href="https://github.com/GreyTime" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
-          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-        </svg>
-        <span class="header-link-label">GitHub</span>
-      </a>
-      <a class="header-link" href="https://codeberg.org/pele" aria-label="Codeberg">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
-          <path d="M11.955.49A12 12 0 0 0 0 12.49a12 12 0 0 0 1.832 6.373L11.838 5.928a.187.14 0 0 1 .324 0l10.006 12.935A12 12 0 0 0 24 12.49a12 12 0 0 0-12-12 12 12 0 0 0-.045 0zm.375 6.467 4.416 16.553a12 12 0 0 0 5.137-4.213z"/>
-        </svg>
-        <span class="header-link-label">Codeberg</span>
-      </a>
+  <header class="hud">
+    <span class="hud-mark"><span class="hud-dot" aria-hidden="true"></span>peledev.de</span>
+    <span class="hud-right">
+      <time class="hud-clock" data-clock aria-label="Uhrzeit in Deutschland">--:--</time>
+      <button class="hud-sound" type="button" data-sound aria-pressed="false">Ton aus</button>
     </span>
   </header>
 
-  <main>
-    <section class="hero" aria-labelledby="beruf">
-      <p class="micro hero-kicker"><span>Beruf</span><span>DE</span></p>
-      <h1 id="beruf" class="hero-title">
-        <span class="hero-line">Fach&shy;informatiker</span>
-        <span class="hero-line">Anwendungs&shy;entwicklung</span>
-        <span class="hero-line hero-name">Pele</span>
-      </h1>
-      <p class="hero-text">Ausbildung bei dmTECH.</p>
+  <main class="home">
+    <section class="intro" aria-labelledby="name">
+      <p class="kicker">Profil <span aria-hidden="true">·</span> 01</p>
+      <h1 id="name" class="title">Pele</h1>
+      <p class="role">Fachinformatiker für Anwendungs&shy;entwicklung</p>
+      <dl class="facts">
+        <div><dt>Betrieb</dt><dd>dmTECH</dd></div>
+        <div><dt>Status</dt><dd>Ausbildung</dd></div>
+        <div><dt>Abschluss</dt><dd>2027</dd></div>
+      </dl>
     </section>
 
-    <div class="raster">
-      <section class="betrieb" aria-label="Aktuell">
-        <div class="betrieb-main">
-          <img class="betrieb-logo" src="img/dmtech.jpg" width="76" height="76"
-               alt="dmTECH" loading="lazy" decoding="async">
-          <div class="betrieb-info">
-            <p class="betrieb-firm">dmTECH</p>
-            <p class="betrieb-text">Fachinformatiker für Anwendungs&shy;entwicklung</p>
-            <p class="betrieb-meta">Abschluss 2027</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="profile" aria-label="Profile">
-        <ul class="profile-list">
-          <li>
-            <a href="https://github.com/GreyTime">GitHub</a>
-          </li>
-          <li>
-            <a href="https://codeberg.org/pele">Codeberg</a>
-          </li>
-        </ul>
-      </section>
-    </div>
+    <nav class="menu" aria-label="Links">
+      <p class="kicker">Auswahl</p>
+      <ul class="menu-list" data-menu>
+        <li>
+          <a class="menu-item" href="https://github.com/GreyTime" rel="me noopener">
+            <span class="cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="menu-text">
+              <span class="menu-label">GitHub</span>
+              <span class="menu-sub">github.com/GreyTime</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="menu-item" href="https://codeberg.org/pele" rel="me noopener">
+            <span class="cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="menu-text">
+              <span class="menu-label">Codeberg</span>
+              <span class="menu-sub">codeberg.org/pele</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="menu-item" href="datenschutz.html">
+            <span class="cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="menu-text">
+              <span class="menu-label">Datenschutz</span>
+              <span class="menu-sub">Keine Cookies, kein Tracking</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
   </main>
 
-  <footer class="site-footer">
-    <span class="footer-domain" data-egg-tap>peledev.de</span>
+  <footer class="foot">
+    <span class="foot-domain" data-egg-tap>peledev.de</span>
     <!-- ↑↑↓↓←→←→ b a -->
-    <span class="footer-egg" aria-hidden="true">there is more try to find it</span>
-    <a href="datenschutz.html">Datenschutz</a>
+    <span class="foot-hint foot-keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Auswahl <kbd>⏎</kbd> Öffnen</span>
+    <span class="foot-hint foot-egg" aria-hidden="true">Speicherkarte nicht gefunden</span>
   </footer>
 </body>
 </html>

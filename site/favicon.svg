@@ -1,6 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pele">
-  <rect width="64" height="64" rx="10" fill="#14171A"/>
-  <g transform="translate(17.26 50.00) scale(0.02500)">
-    <path d="M961 -962Q961 -1053 921.5 -1116.5Q882 -1180 791.5 -1213.0Q701 -1246 546 -1246H254L267 -1340H632Q811 -1340 920.5 -1291.5Q1030 -1243 1080.5 -1160.0Q1131 -1077 1131 -974Q1131 -868 1079.0 -779.0Q1027 -690 917.0 -636.5Q807 -583 632 -583H267L254 -677H657Q744 -677 812.5 -709.5Q881 -742 921.0 -805.5Q961 -869 961 -962ZM403 -1340V-91L561 -39V0H85V-39L243 -91V-1249L85 -1301V-1340Z" fill="#EDEEEA"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#16308f"/>
+      <stop offset="1" stop-color="#01020a"/>
+    </radialGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3ff"/>
+      <stop offset="1" stop-color="#8fa9ff"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f93ff"/>
+      <stop offset="1" stop-color="#1a3bc4"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a62ff"/>
+      <stop offset="1" stop-color="#0b1f80"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <g stroke="#dfe8ff" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M32 12 L50 22 L32 32 L14 22 Z" fill="url(#top)"/>
+    <path d="M14 22 L32 32 L32 52 L14 42 Z" fill="url(#left)"/>
+    <path d="M50 22 L32 32 L32 52 L50 42 Z" fill="url(#right)"/>
   </g>
 </svg>
