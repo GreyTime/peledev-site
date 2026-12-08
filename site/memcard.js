@@ -158,10 +158,16 @@
 
     // Dimetric axes: weeks run right and slightly up, weekdays run down-right.
     var cols = grid.weeks;
-    var s = (cw * 0.94) / (cols + 7 * 0.6);
-    var ox = cw * 0.03;
+    // Tile size fits both width and height; the tallest tower is TOWER
+    // tiles high, so field plus towers always stay inside the canvas.
+    var TOWER = 10;
+    var s = Math.min(
+      (cw * 0.94) / (cols + 7 * 0.6),
+      (ch * 0.84) / (cols * 0.18 + 7 * 0.42 + TOWER)
+    );
+    var H = TOWER * s;
+    var ox = (cw - (cols + 7 * 0.6) * s) / 2;
     var oy = ch * 0.94 - 7 * 0.42 * s;
-    var H = ch * 0.4;
 
     function pt(c, r, y) {
       return { x: ox + c * s + r * s * 0.6, y: oy - c * s * 0.18 + r * s * 0.42 - y };
