@@ -35,7 +35,7 @@
 
   var config = {
     memcard: (self && self.getAttribute("data-memcard")) || "memcard.js",
-    cb: (self && self.getAttribute("data-cb")) || "codeberg.js"
+    cb: "codeberg.js"
   };
 
   function clamp(v, a, b) {

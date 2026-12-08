@@ -4,7 +4,9 @@
 Warum statisch: nginx laeuft read-only ohne Netzzugriff, und die CSP
 erlaubt kein fetch() (default-src 'none'). Also erzeugt dieses Skript
 auf dem Host ein winziges JS-Datenfile; die Seite laedt es erst, wenn
-das Easter Egg geoeffnet wird.
+das Easter Egg geoeffnet wird. Die Datei ist nicht im Repo;
+nginx liefert sie ohne Langzeit-Cache aus. Laeuft taeglich per
+~/homelab/ops/crontab.
 
 Aufruf:  python3 scripts/codeberg-heatmap.py
 Exit 1 bei Netz-/API-Fehler, dann bleibt das alte Datenfile stehen.
@@ -12,9 +14,7 @@ Exit 1 bei Netz-/API-Fehler, dann bleibt das alte Datenfile stehen.
 
 from __future__ import annotations
 
-import hashlib
 import json
-import re
 import sys
 import urllib.error
 import urllib.request
@@ -30,7 +30,6 @@ WEEKS = 53
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 DATA_JS = SITE / "codeberg.js"
-INDEX = SITE / "index.html"
 
 
 def fetch() -> list[dict]:
@@ -109,20 +108,9 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()[:8]
-    html = INDEX.read_text(encoding="utf-8")
-    new_html, n = re.subn(
-        r"(codeberg\.js\?v=)[0-9a-f]{8}", rf"\g<1>{digest}", html
-    )
-    if n:
-        if new_html != html:
-            INDEX.write_text(new_html, encoding="utf-8")
-    else:
-        print("Warnung: kein codeberg.js?v=-Tag in index.html gefunden", file=sys.stderr)
-
     print(
         f"codeberg.js: {total} Beitraege an {active} Tagen "
-        f"({start}..{end}), v={digest}"
+        f"({start}..{end})"
     )
     return 0
 

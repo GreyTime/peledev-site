@@ -3,3 +3,4 @@ _notes/
 *.bak-*
 __pycache__/
 data/
+site/codeberg.js
