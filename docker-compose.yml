@@ -24,7 +24,6 @@ services:
 
   here-api:
     build: ./backend
-    env_file: .env
     container_name: peledev-here-api
     restart: unless-stopped
     user: "1000:1000"
@@ -37,8 +36,6 @@ services:
       - TZ=Europe/Berlin
       - PORT=8080
       - DB_PATH=/data/here.db
-      - NTFY_URL=https://ntfy.sh
-      - NTFY_TOKEN=
     mem_limit: 64m
     cpus: 0.1
     cap_drop:
